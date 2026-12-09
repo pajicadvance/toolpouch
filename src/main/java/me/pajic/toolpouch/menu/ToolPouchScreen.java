@@ -7,14 +7,18 @@ import me.pajic.toolpouch.keybind.SlotToggleKeys;
 import me.pajic.toolpouch.util.ToolPouchUtil;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+//? if >26.3
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+//~ if >26.3 'net.minecraft.client.renderer.RenderPipelines' -> 'net.minecraft.client.gui.GuiPipeline'
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 public class ToolPouchScreen extends AbstractContainerScreen<ToolPouchMenu> {
 
@@ -39,18 +43,25 @@ public class ToolPouchScreen extends AbstractContainerScreen<ToolPouchMenu> {
 	}
 
 	@Override
-	public void extractBackground(@NotNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float a) {
+	//? if >26.3 {
+	public void extractBackground(@NotNull GuiGraphicsExtractor guiGraphics) {
+		super.extractBackground(guiGraphics);
+	//?} else {
+	/*public void extractBackground(@NotNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float a) {
 		super.extractBackground(guiGraphics, mouseX, mouseY, a);
+	*///?}
 		int x = (width - imageWidth) / 2;
 		int y = (height - imageHeight) / 2;
 		guiGraphics.blitSprite(
-                RenderPipelines.GUI_TEXTURED, GUI_TEXTURE,
+                //~ if >26.3 'RenderPipelines.GUI_TEXTURED' -> 'GuiPipeline.TEXTURED'
+                GuiPipeline.TEXTURED, GUI_TEXTURE,
                 x, y,
                 columns <= 9 ? 176 : 176 + (columns - 9) * 18, 115 + rows * 18
         );
 		for (Slot slot : getMenu().slots) {
 			guiGraphics.blitSprite(
-                    RenderPipelines.GUI_TEXTURED, SLOT_TEXTURE,
+                    //~ if >26.3 'RenderPipelines.GUI_TEXTURED' -> 'GuiPipeline.TEXTURED'
+                    GuiPipeline.TEXTURED, SLOT_TEXTURE,
                     x + slot.x - 1, y + slot.y - 1,
                     18, 18
             );
@@ -70,8 +81,13 @@ public class ToolPouchScreen extends AbstractContainerScreen<ToolPouchMenu> {
 	}
 
 	@Override
-	protected void extractSlots(@NotNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+	//? if >26.3 {
+	protected void extractSlots(@NotNull GuiGraphicsExtractor guiGraphics) {
+		super.extractSlots(guiGraphics);
+	//?} else {
+	/*protected void extractSlots(@NotNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
 		super.extractSlots(guiGraphics, mouseX, mouseY);
+	*///?}
 		guiGraphics.nextStratum();
 		for (Slot slot : menu.slots) {
 			if (!isToolPouchSlot(slot)) continue;
@@ -99,8 +115,9 @@ public class ToolPouchScreen extends AbstractContainerScreen<ToolPouchMenu> {
 			bindingSlot = -1;
 			return true;
 		}
-		if (hoveredSlot != null && isToolPouchSlot(hoveredSlot) && ModKeybinds.BIND_SLOT_TOGGLE.matches(event)) {
-			bindingSlot = hoveredSlot.getContainerSlot();
+		Slot hovered = getHoveredToolPouchSlot();
+		if (hovered != null && isToolPouchSlot(hovered) && ModKeybinds.BIND_SLOT_TOGGLE.matches(event)) {
+			bindingSlot = hovered.getContainerSlot();
 			return true;
 		}
 		if (minecraft.player != null && SlotToggleKeys.toggleSlots(minecraft.player, menu.getToolPouch(), key, false)) return true;
@@ -119,6 +136,15 @@ public class ToolPouchScreen extends AbstractContainerScreen<ToolPouchMenu> {
 				SlotToggleKeys.toggleSlots(minecraft.player, menu.getToolPouch(), InputConstants.Type.MOUSE.getOrCreate(event.button()), false)
 		) return true;
 		return super.mouseClicked(event, doubleClick);
+	}
+
+	private @Nullable Slot getHoveredToolPouchSlot() {
+		//? if >26.3 {
+		SlotWidget widget = getHoveredSlot();
+		return widget == null ? null : widget.slot();
+		//?} else {
+		/*return hoveredSlot;
+		*///?}
 	}
 
 	private boolean isToolPouchSlot(Slot slot) {

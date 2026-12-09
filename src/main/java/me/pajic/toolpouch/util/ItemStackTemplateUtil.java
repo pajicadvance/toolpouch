@@ -2,7 +2,6 @@ package me.pajic.toolpouch.util;
 
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
 
@@ -33,7 +32,7 @@ public class ItemStackTemplateUtil {
 	}
 
 	private static int getDamageValue(ItemStackTemplate stack) {
-		return Mth.clamp(stack.getOrDefault(DataComponents.DAMAGE, 0), 0, getMaxDamage(stack));
+		return Math.max(0, Math.min(stack.getOrDefault(DataComponents.DAMAGE, 0), getMaxDamage(stack)));
 	}
 
 	private static int getMaxDamage(ItemStackTemplate stack) {

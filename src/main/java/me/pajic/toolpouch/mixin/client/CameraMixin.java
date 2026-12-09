@@ -19,7 +19,8 @@ public class CameraMixin {
 			method = "tickFov",
 			at = @At(
 					value = "INVOKE",
-					target = "Lnet/minecraft/util/Mth;clamp(FFF)F"
+					//~ if >26.3 'Lnet/minecraft/util/Mth;' -> 'Ljava/lang/Math;'
+					target = "Ljava/lang/Math;clamp(FFF)F"
 			)
 	)
 	private float uncapSpyglassZoomLevel(float original) {

@@ -2,7 +2,8 @@ package me.pajic.toolpouch.renderer;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+//~ if >26.3 'net.minecraft.client.renderer.RenderPipelines' -> 'net.minecraft.client.gui.GuiPipeline'
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
@@ -18,7 +19,8 @@ public class WidgetRenderer {
 
     public static void renderCenterSlot(Minecraft mc, GuiGraphicsExtractor guiGraphics) {
         guiGraphics.blitSprite(
-                RenderPipelines.GUI_TEXTURED,
+                //~ if >26.3 'RenderPipelines.GUI_TEXTURED' -> 'GuiPipeline.TEXTURED'
+                GuiPipeline.TEXTURED,
                 Identifier.withDefaultNamespace("hud/hotbar_offhand_right"),
                 mc.getWindow().getGuiScaledWidth() / 2 - 18,
                 mc.getWindow().getGuiScaledHeight() / 2 - 32,

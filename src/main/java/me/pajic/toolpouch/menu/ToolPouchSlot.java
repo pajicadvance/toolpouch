@@ -20,7 +20,11 @@ public class ToolPouchSlot extends Slot {
 	private final boolean isPlayerInventory;
 
 	public ToolPouchSlot(Container container, int slot, int x, int y, boolean isPlayerInventory) {
-		super(container, slot, x, y);
+		//? if >26.3 {
+		super(container, slot, x, y, isPlayerInventory ? (slot < 9 ? Section.HOTBAR : Section.INVENTORY) : Section.CONTAINER);
+		//?} else {
+		/*super(container, slot, x, y);
+		*///?}
 		this.isPlayerInventory = isPlayerInventory;
 	}
 

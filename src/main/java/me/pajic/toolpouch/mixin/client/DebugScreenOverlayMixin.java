@@ -1,6 +1,7 @@
 package me.pajic.toolpouch.mixin.client;
 
-import com.google.common.base.Strings;
+//? if <=26.3 {
+/*import com.google.common.base.Strings;
 import me.pajic.toolpouch.ToolPouch;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -23,10 +24,11 @@ public class DebugScreenOverlayMixin {
             method = "extractLines",
             at = @At("HEAD")
     )
-    private void filterLines(GuiGraphicsExtractor graphics, List<String> lines, boolean alignLeft,/*? >26.2 {*/ int scaledScreenWidth,/*?}*/ CallbackInfo ci) {
+    private void filterLines(GuiGraphicsExtractor graphics, List<String> lines, boolean alignLeft,/^? >26.2 {^/ int scaledScreenWidth,/^?}^/ CallbackInfo ci) {
         if (ToolPouch.CONFIG.hideDebugInfoInSurvival.get() && minecraft.showOnlyReducedInfo()) {
             lines.removeIf(text -> !Strings.isNullOrEmpty(text) && text.startsWith("Section-relative: "));
             lines.removeIf(text -> !Strings.isNullOrEmpty(text) && text.startsWith("hunger: "));
         }
     }
 }
+*///?}

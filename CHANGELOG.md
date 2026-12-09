@@ -1,1 +1,1 @@
-- Added JEI support for attaching tool pouches to and detaching them from leggings.
+- Added Fabric 26.4 version.

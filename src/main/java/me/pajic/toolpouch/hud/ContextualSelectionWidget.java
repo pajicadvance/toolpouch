@@ -136,8 +136,11 @@ public class ContextualSelectionWidget {
 										MC.getWindow().getGuiScaledHeight() / 2,
 										DefaultTooltipPositioner.INSTANCE,
 										stack.get(DataComponents.TOOLTIP_STYLE)
-                                        //? >26.2
-                                        , false
+                                        //? if >26.3 {
+                                        , 0
+                                        //?} elif >26.2 {
+                                        /*, false
+                                        *///?}
 								);
 							}
 						}

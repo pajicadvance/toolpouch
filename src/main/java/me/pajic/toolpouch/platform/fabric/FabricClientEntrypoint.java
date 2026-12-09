@@ -25,6 +25,12 @@ import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegist
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.client.KeyMapping;
+//? if >26.3 {
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import me.pajic.toolpouch.menu.ToolPouchMenu;
+//?}
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 
@@ -34,7 +40,15 @@ public class FabricClientEntrypoint implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		ToolPouchClient.onInitialize();
-        MenuScreens.register(ModMenuTypes.TOOL_POUCH_MENU, ToolPouchScreen::new);
+        //? if >26.3 {
+        Registry.register(
+                BuiltInClientRegistries.MENU_SCREEN,
+                BuiltInRegistries.MENU.getKey(ModMenuTypes.TOOL_POUCH_MENU),
+                (MenuScreens.ScreenConstructor<ToolPouchMenu, ToolPouchScreen>) ToolPouchScreen::new
+        );
+        //?} else {
+        /*MenuScreens.register(ModMenuTypes.TOOL_POUCH_MENU, ToolPouchScreen::new);
+        *///?}
         KeyMapping.Category.register(ToolPouch.id("keys"));
         KeyMappingHelper.registerKeyMapping(ModKeybinds.OPEN_TOOL_POUCH);
         KeyMappingHelper.registerKeyMapping(ModKeybinds.OPEN_WIDGET);
@@ -56,16 +70,19 @@ public class FabricClientEntrypoint implements ClientModInitializer {
         HudElementRegistry.attachElementBefore(
                 VanillaHudElements.MOB_EFFECTS,
                 ToolPouch.id("info_overlay"),
-                (context, _) -> InfoOverlays.render(context)
+                //~ if >26.3 '(context, _) ->' -> 'context ->'
+                context -> InfoOverlays.render(context)
         );
         HudElementRegistry.addLast(
                 ToolPouch.id("contextual_widget"),
-                (context, _) -> ContextualSelectionWidget.render(context)
+                //~ if >26.3 '(context, _) ->' -> 'context ->'
+                context -> ContextualSelectionWidget.render(context)
         );
         HudElementRegistry.attachElementBefore(
                 VanillaHudElements.MOB_EFFECTS,
                 ToolPouch.id("minimap_overlay"),
-                (context, _) -> MinimapOverlay.render(context)
+                //~ if >26.3 '(context, _) ->' -> 'context ->'
+                context -> MinimapOverlay.render(context)
         );
         LivingEntityRenderLayerRegistrationCallback.EVENT.register((_, entityRenderer, registrationHelper, _) -> {
             if (entityRenderer instanceof AvatarRenderer<?> avatarRenderer) {

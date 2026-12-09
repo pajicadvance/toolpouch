@@ -6,7 +6,8 @@ import me.pajic.toolpouch.util.CompatFlags;
 import me.pajic.toolpouch.util.ToolPouchUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+//~ if >26.3 'net.minecraft.client.renderer.RenderPipelines' -> 'net.minecraft.client.gui.GuiPipeline'
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.state.MapRenderState;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
@@ -81,7 +82,8 @@ public class MinimapOverlay {
 					guiGraphics.pose().scale(scale, scale);
 					switch (ToolPouchClient.CONFIG.minimapOverlaySettings.minimapBackgroundStyle.get()) {
 						case TEXTURE -> guiGraphics.blitSprite(
-								RenderPipelines.GUI_TEXTURED,
+								//~ if >26.3 'RenderPipelines.GUI_TEXTURED' -> 'GuiPipeline.TEXTURED'
+								GuiPipeline.TEXTURED,
 								BACKGROUND_TEXTURE,
 								-8, -8, 144, 144
 						);
